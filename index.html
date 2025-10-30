@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber Booking - Pemesanan Barbershop Online</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-cut"></i>
+                <h1>Barber Booking</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-page="booking">
+                    <i class="fas fa-calendar-plus"></i> Booking
+                </button>
+                <button class="nav-btn" data-page="mybookings">
+                    <i class="fas fa-list"></i> Booking Saya
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Booking Page -->
+        <div id="booking-page" class="page active">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Booking Sekarang</h2>
+                    <p>Pilih barber, layanan, dan waktu yang Anda inginkan</p>
+                </div>
+
+                <!-- Booking Form -->
+                <form id="booking-form" class="booking-form">
+                    <!-- Step 1: Pilih Barber -->
+                    <div class="form-section active" id="step-1">
+                        <h3 class="section-title">
+                            <span class="step-number">1</span>
+                            Pilih Barber
+                        </h3>
+                        <div class="barbers-grid" id="barbers-list">
+                            <!-- Barbers will be loaded here -->
+                        </div>
+                        <button type="button" class="btn btn-primary btn-next" onclick="nextStep(2)" disabled>
+                            Lanjutkan <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Step 2: Pilih Layanan -->
+                    <div class="form-section" id="step-2">
+                        <h3 class="section-title">
+                            <span class="step-number">2</span>
+                            Pilih Layanan
+                        </h3>
+                        <div class="services-grid" id="services-list">
+                            <!-- Services will be loaded here -->
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(1)">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </button>
+                            <button type="button" class="btn btn-primary btn-next" onclick="nextStep(3)" disabled>
+                                Lanjutkan <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Pilih Tanggal & Waktu -->
+                    <div class="form-section" id="step-3">
+                        <h3 class="section-title">
+                            <span class="step-number">3</span>
+                            Pilih Tanggal & Waktu
+                        </h3>
+                        <div class="datetime-section">
+                            <div class="form-group">
+                                <label for="booking-date">
+                                    <i class="fas fa-calendar"></i> Tanggal
+                                </label>
+                                <input type="date" id="booking-date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <i class="fas fa-clock"></i> Waktu
+                                </label>
+                                <div class="time-slots" id="time-slots">
+                                    <!-- Time slots will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(2)">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </button>
+                            <button type="button" class="btn btn-primary btn-next" onclick="nextStep(4)" disabled>
+                                Lanjutkan <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Data Pelanggan -->
+                    <div class="form-section" id="step-4">
+                        <h3 class="section-title">
+                            <span class="step-number">4</span>
+                            Data Pelanggan
+                        </h3>
+                        <div class="customer-form">
+                            <div class="form-group">
+                                <label for="customer-name">
+                                    <i class="fas fa-user"></i> Nama Lengkap
+                                </label>
+                                <input type="text" id="customer-name" class="form-control" placeholder="Masukkan nama Anda" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-phone">
+                                    <i class="fas fa-phone"></i> Nomor Telepon
+                                </label>
+                                <input type="tel" id="customer-phone" class="form-control" placeholder="08xx xxxx xxxx" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-email">
+                                    <i class="fas fa-envelope"></i> Email (Opsional)
+                                </label>
+                                <input type="email" id="customer-email" class="form-control" placeholder="email@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-notes">
+                                    <i class="fas fa-comment"></i> Catatan (Opsional)
+                                </label>
+                                <textarea id="customer-notes" class="form-control" rows="3" placeholder="Tambahkan catatan khusus untuk barber Anda..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(3)">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="showSummary()">
+                                Review Booking <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Konfirmasi -->
+                    <div class="form-section" id="step-5">
+                        <h3 class="section-title">
+                            <span class="step-number">5</span>
+                            Konfirmasi Booking
+                        </h3>
+                        <div class="booking-summary" id="booking-summary">
+                            <!-- Summary will be loaded here -->
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(4)">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </button>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check-circle"></i> Konfirmasi Booking
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- My Bookings Page -->
+        <div id="mybookings-page" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Booking Saya</h2>
+                    <p>Lihat dan kelola booking Anda</p>
+                </div>
+                <div class="bookings-list" id="bookings-list">
+                    <!-- Bookings will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header success">
+                <i class="fas fa-check-circle"></i>
+                <h3>Booking Berhasil!</h3>
+            </div>
+            <div class="modal-body">
+                <p>Booking Anda telah berhasil dibuat.</p>
+                <div id="booking-code-display"></div>
+                <p class="note">Simpan kode booking Anda untuk referensi.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Barber Booking. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
